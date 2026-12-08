@@ -6,19 +6,20 @@ import { join } from 'node:path';
 const MAX_CHARS = 1000;
 
 const FORMULA: readonly string[] = [
-  'ROLE: Senior TypeScript engineer. Build {APP}: {SPEC}. Stack: {RUNTIME}, {FRAMEWORK}, {TEST_RUNNER}. Out of scope: {NON_GOALS}.',
+  'ROLE: Senior TypeScript engineer. Build {APP}: {SPEC}. Stack: {STACK}. Out of scope: {NON_GOALS}.',
   '',
   'NON-NEGOTIABLE',
-  '1. tsconfig strict, noUncheckedIndexedAccess, exactOptionalPropertyTypes; typescript-eslint strict-type-checked. Banned: any, `as` casts, `!`, @ts-ignore, @ts-expect-error, eslint-disable.',
+  '1. tsconfig strict, noUncheckedIndexedAccess, exactOptionalPropertyTypes; typescript-eslint strict-type-checked. Banned: any, `as` casts, `!`, @ts-ignore/expect-error, eslint-disable.',
   '2. Validate all outside input (env, HTTP, files, JSON) at the boundary with {VALIDATOR}. Return typed errors; never swallow one; no floating promises.',
   '3. Test every requirement: happy path, edge case, failure case.',
   '4. Gate, zero errors or warnings: {PM} run typecheck && lint && test && build',
   '',
   'LOOP',
-  '- First list requirements as numbered acceptance checks; ask only about real blockers.',
+  '- First list requirements as numbered acceptance checks; ask only about blockers.',
   '- Build in small slices. After each, run the gate; fix the root cause, never the test.',
+  '- Last, reread the diff: no TODOs or dead code.',
   '',
-  'DONE only when you paste: full gate output, output of {SMOKE_CMD} on the built app, a requirement-to-test map, assumptions. If anything fails, say so. Never claim what you did not run.',
+  'DONE only when you paste: full gate output, {SMOKE_CMD} output from the built app, a requirement-to-test map, assumptions. If anything fails, say so. Never claim what you did not run.',
 ];
 
 const text: string = FORMULA.join('\n');
